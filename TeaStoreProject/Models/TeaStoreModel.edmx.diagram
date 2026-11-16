@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="113229ecda01455b938c9cad1e184d61" Name="Diagram1">
+        <EntityTypeShape EntityType="TeaStoreDBModel.OrderDetails" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="TeaStoreDBModel.Orders" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="TeaStoreDBModel.Products" Width="1.5" PointX="3" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="TeaStoreDBModel.Users" Width="1.5" PointX="0.75" PointY="1.125" IsExpanded="true" />
+        <AssociationConnector Association="TeaStoreDBModel.FK__OrderDeta__Order__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="TeaStoreDBModel.FK__OrderDeta__Produ__534D60F1" ManuallyRouted="false" />
+        <AssociationConnector Association="TeaStoreDBModel.FK__Orders__UserID__4E88ABD4" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

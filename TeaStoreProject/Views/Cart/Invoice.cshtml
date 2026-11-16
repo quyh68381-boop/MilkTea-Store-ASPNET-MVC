@@ -1,0 +1,40 @@
+﻿@model TeaStoreProject.Models.Orders
+@{
+    ViewBag.Title = "Hóa Đơn Thanh Toán";
+}
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h2 class="text-success text-center">HÓA ĐƠN MUA HÀNG THÀNH CÔNG</h2>
+        <hr />
+        <p><strong>Mã đơn hàng:</strong> #@Model.OrderID</p>
+        <p><strong>Ngày thanh toán:</strong> @Model.OrderDate</p>
+        <p><strong>Mã tài khoản mua (UserID):</strong> @Model.UserID</p>
+
+        <table class="table table-bordered mt-3">
+            <thead class="table-light">
+                <tr>
+                    <th>Tên sản phẩm</th>
+                    <th>Số lượng</th>
+                    <th>Giá tiền</th>
+                    <th>Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var detail in Model.OrderDetails)
+                {
+                    <tr>
+                        <td>@detail.Products.Name</td>
+                        <td>@detail.Quantity</td>
+                        <td>@string.Format("{0:N0}", detail.UnitPrice) VNĐ</td>
+                        <td>@string.Format("{0:N0}", detail.Quantity * detail.UnitPrice) VNĐ</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <h3 class="text-end text-danger">Tổng tiền thanh toán: @string.Format("{0:N0}", Model.TotalAmount) VNĐ</h3>
+
+        <div class="text-center mt-4">
+            <a href="@Url.Action("Index", "Product")" class="btn btn-primary">Quay lại trang thực đơn</a>
+        </div>
+    </div>
+</div>

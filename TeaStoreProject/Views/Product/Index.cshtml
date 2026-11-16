@@ -1,0 +1,30 @@
+﻿
+@model IEnumerable<TeaStoreProject.Models.Products>
+@{
+    ViewBag.Title = "Thực đơn Trà Sữa";
+}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Danh Sách Sản Phẩm Trà Sữa</h2>
+        <a href="@Url.Action("Logout", "Account")" class="btn btn-danger">Đăng Xuất</a>
+    </div>
+    <hr />
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-success fw-bold">@item.Name</h5>
+                        <p class="card-text text-muted">@item.Description</p>
+                        <p class="text-danger fw-bold">Giá: @string.Format("{0:N0}", item.Price) VNĐ</p>
+
+                       
+                        <a href="@Url.Action("Details", "Product", new { id = item.ProductID })" class="btn btn-info btn-sm text-white">Xem chi tiết</a>
+                        <a href="@Url.Action("AddToCart", "Cart", new { id = item.ProductID })" class="btn btn-success btn-sm">Cho vào giỏ</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
