@@ -1,4 +1,4 @@
-﻿
+﻿using System.Data.SqlClient;
 using System.Linq;
 using System.Web.Mvc;
 using TeaStoreProject.Models;
@@ -34,5 +34,6 @@ namespace TeaStoreProject.Controllers
             Session["User"] = null;
             return RedirectToAction("Login");
         }
+
     }
 }
